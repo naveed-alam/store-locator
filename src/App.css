@@ -1,0 +1,203 @@
+.categories_dropdown{
+  width: 98%;
+}
+.categories_dropdown div{
+  border-radius: 0!important;
+}
+.rslCountryStateCity div{
+  border-radius: 0!important;
+}
+.rslCategoriesTabs input{
+  display: none;
+}
+div.rslCategoriesTabsGrid{
+  margin-bottom: 10px;
+}
+.rslCategoriesTabs{
+  height: fit-content;
+  padding: 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 5px;
+  margin-bottom:10px;
+}
+img.markerimg{
+  cursor: pointer;
+}
+.rslTimingAccordion{
+  width:99%;
+  margin:1px;
+}
+div.rslTimingAccordion div ul{
+  display:block;
+}
+.rslBottomSidebar ul{
+  min-width: 100%;
+}
+.rslBottomSidebar {
+  margin-top: 20px!important;
+}
+.storelocations{
+  height:900px;
+  overflow: auto;
+}
+.storelocations ul{
+  min-width: 100%;
+}
+.rsl_googlemap{
+  height: 100vh;
+}
+.slick-slider.slick-initialized{
+  width:100%;
+}
+.autocompletefields{
+  height:fit-content;
+  padding: 11px 7px;
+  font-size: 15px;
+}
+.rsl_slider_image img{
+  width:90%;
+  border-radius: 15px;
+}
+.rsl_store_terms, .rsl_store_phone{
+  display:block;
+}
+.rsl_store_image{
+  border-radius: 15px;
+}
+.rsl_backtostores{
+  cursor:pointer;
+}
+.rsl_backtostores:active {
+  background: #efefef;
+  border-radius: 20px;
+}
+.rsl_route_step{
+  width:100%;
+  overflow:hidden;
+  padding: 10px 0;
+  border-bottom:1px solid #efefef;
+}
+.rslRouteSteps{
+  width:98%;
+  margin:1px;
+}
+.rslRouteSteps .MuiAccordionDetails-root{
+  height: 500px;
+  overflow: auto;
+}
+.cluster-marker1{
+  color: #fff;
+  background: #0000ff;
+}
+.cluster-marker2{
+  color: #fff;
+  background: #ff0000;
+}
+.cluster-marker3{
+  color: #000;
+  background: #fff;
+}
+.cluster-marker4{
+  color: #fff;
+  background: #000;
+}
+.cluster-marker {
+  border-radius: 50%;
+  font-size: 16px;
+  font-weight: 900;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.rslInfobox{
+  padding:5px;
+  width:350px;
+  display:none;
+  position: absolute!important;
+  bottom:100%;
+  right:-214px;
+  background:#fff;
+  color:#000;
+}
+span.rslClosePopup{
+  position:absolute;
+  right:0;
+}
+.rslBoxInfoPopup .MuiPaper-root h2{
+  font-size: 14px;
+}
+.rslBoxInfoPopup .MuiPaper-root p{
+  font-size: 12px;
+}
+.rslStoresAccordion .MuiPaper-root{
+  margin: 5px;
+}
+.rslStoresAccordion{
+  width: 100%;
+}
+.rslSingleStore .storedetails{
+  width: 100%;
+}
+.rslSingleStore .storedetails ul li{
+  min-width: 100%;
+}
+.rslBottomSidebar .slick-slider{
+  margin: 0 auto;
+}
+div.rslGridStore ul, div.rslGridStore{
+  display:flex;
+  flex-wrap: wrap;
+}
+.rslGridStore li, .rslGridStore .rslAllStoresAccordion{
+  flex: 0 0 25%;
+}
+.rslStoresHeader{
+  padding:5px!important;
+}
+.rslMarkerinfo li{
+  padding: 0;
+}
+.storelocations ul {
+  list-style: none;
+}
+button.rslInfoButtonsFull, img.rslInfoButtonsFull{
+  width: 100%;
+  margin: 0!important;
+}
+a.rslWebsiteButton{
+  padding: 10px;
+  text-decoration: none!important;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.875rem;
+}
+a.rslInfoButtonsFull{
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px;
+  text-decoration: none!important;
+  border-radius: 4px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: center;
+}
+a.rslStoreWebsiteBtn{
+  padding: 10px;
+  text-decoration: none;
+  border-radius: 4px;
+}
+.css-bdhsul-MuiTypography-root-MuiDialogTitle-root{
+  padding: 16px 2px!important;
+}
+.rslMarkerpopup span.description p{
+  font-size:12px;
+  line-height:2;
+}
+.MuiDialog-container .MuiPaper-root{
+  padding:10px;
+}
+.MuiBackdrop-root.css-yiavyu-MuiBackdrop-root-MuiDialog-backdrop{
+  opacity:0!important;
+}
