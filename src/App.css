@@ -86,22 +86,6 @@ div.rslTimingAccordion div ul{
   height: 500px;
   overflow: auto;
 }
-.cluster-marker1{
-  color: #fff;
-  background: #0000ff;
-}
-.cluster-marker2{
-  color: #fff;
-  background: #ff0000;
-}
-.cluster-marker3{
-  color: #000;
-  background: #fff;
-}
-.cluster-marker4{
-  color: #fff;
-  background: #000;
-}
 .cluster-marker {
   border-radius: 50%;
   font-size: 16px;

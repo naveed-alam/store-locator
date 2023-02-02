@@ -10,7 +10,7 @@ import Autocomplete from 'react-google-autocomplete';
 import InfoIconData from './InfoIconData';
 import * as geolib from 'geolib';
 const Marker = ({ children }) => children;
-var MMap = () => {
+var MMap = ( props ) => {
     var SiteData = useSelector(state => state.SiteData);
     var dispatch = useDispatch();
     const handleClickOpen = ( data ) => {
@@ -39,6 +39,10 @@ var MMap = () => {
     var center = coorinatesData.coordinates;
     var dlatitude = SiteData.dlatitude ? parseFloat(SiteData.dlatitude) : 48.8584;
     var dlongitude = SiteData.dlongitude ? parseFloat(SiteData.dlongitude) : 2.2945;
+    if ( !geolib.isValidCoordinate({ latitude: dlatitude, longitude: dlongitude }) ) {
+        dlatitude = 0;
+        dlongitude = 0;
+    }
     if ( 0 === center.lng ) {
         center = {lat:dlatitude, lng: dlongitude};
     }
@@ -63,7 +67,12 @@ var MMap = () => {
     const { clusters, supercluster } = useSupercluster({ points, bounds, zoom, options: { radius: 75, maxZoom: 20 } });
     useGeoLocation();
     var counter = 0;
-    var styles = SiteData.map_style ? JSON.parse(SiteData.map_style) : '';
+    var styles = '';
+    try {
+        styles = JSON.parse(SiteData.map_style);
+     } catch ( e ) {
+        styles = false;
+     }
     var map_type = SiteData.map_type ? SiteData.map_type : 'roadmap';
     var streetviewcontrol = SiteData.streetviewcontrol ? true : false;
     var maptypecontrol = SiteData.maptypecontrol ? true : false;

@@ -7,6 +7,7 @@ import { Provider } from 'react-redux';
 import reducers from './reducers';
 var store = createStore(reducers);
 const root = ReactDOM.createRoot(document.getElementById('rslStoreLocator'));
+document.getElementById('rslStoreLocator').setAttribute('data-map_id', 191);
 root.render(
 <Provider store={store}>
     <App />

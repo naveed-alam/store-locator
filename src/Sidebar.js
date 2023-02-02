@@ -31,7 +31,7 @@ const Sidebar = () => {
         dispatch(MapZoomAction(20));
         dispatch(InfoBoxAction(data));
         var id = `infobox_${data.id}`;
-        setTimeout(function(){
+        setTimeout(function() {
             if ( null !== document.getElementById(id) ) {
                 document.getElementById(id).style.display = "block";
             }
@@ -52,13 +52,13 @@ const Sidebar = () => {
     if (Storeclicked.clicked) {
         const singleStoreClass = ('bottom-grid' === SiteData.sidebarposition) ? 'rslSingleStore' : '';
         return(
-        <List className={singleStoreClass} sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
-            <ArrowBackIcon className="rsl_backtostores" onClick={() => backtostores()} />
-            {(!SiteData.hidegallery) ? <StoreSlider /> : ''}
-            {(!SiteData.hidetiming) ? <TimingAccordion /> : ''}
-            <StoreMisc />
-            {(!SiteData.hidesteps) ? <RoutesList /> : ''}
-        </List>
+            <List className={singleStoreClass} sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+                <ArrowBackIcon className="rsl_backtostores" onClick={() => backtostores()} />
+                {(!SiteData.hidegallery) ? <StoreSlider /> : ''}
+                {(!SiteData.hidetiming) ? <TimingAccordion /> : ''}
+                <StoreMisc />
+                {(!SiteData.hidesteps) ? <RoutesList /> : ''}
+            </List>
         )
     } else if (undefined !== Locations ) {
         var isyes = false;

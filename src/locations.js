@@ -12,7 +12,8 @@ import TextField from '@mui/material/TextField';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
 const baseUrl = `https://react-store-locator.wpmajesty.com/wp-json/wp/v2`;
-var StoreLocations = () => {
+const catBaseUrl = `https://react-store-locator.wpmajesty.com/wp-json`;
+const StoreLocations = () => {
     var SiteData = useSelector(state => state.SiteData);
     const countStores = SiteData.countStores;
     const hidepagination = SiteData.hidepagination;
@@ -70,8 +71,8 @@ var Categories = () => {
         var category_ids = e.target.value;
         if ( 'checkbox' === e.target.type ) {
             if ( e.target.checked ) {
-                e.target.closest('label').style.color=catActiveTextColor;
-                e.target.closest('label').style.background=catActiveColor;
+                e.target.closest('label').style.color = catActiveTextColor;
+                e.target.closest('label').style.background = catActiveColor;
                 term.push(category_ids);
                 setTerm(term);
             } else {
@@ -124,15 +125,16 @@ var Categories = () => {
         });
     }
     const [data, setData] = useState([]);
+    var mapId = SiteData.map_id ? SiteData.map_id : '';
     useEffect(() => {
-        axios.get(`${baseUrl}/rsl_categories`).then(resp => {
+        axios.get(`${catBaseUrl}/rsl-categories/get-taxonomies?id=${mapId}`).then(resp => {
             if ( resp.status === 200 ) {
                 setData(resp.data);
             } else {
                 setData([]);
             }
         });
-    }, []);
+    }, [mapId]);
     var all_cats_label = SiteData.label_categories ? SiteData.label_categories : 'All Categories';
     var catColor = SiteData.cat_color ? SiteData.cat_color : '#efefef';
     var catTextColor = SiteData.cat_text_color ? SiteData.cat_text_color : '#000';

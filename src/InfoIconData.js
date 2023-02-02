@@ -10,6 +10,12 @@ import {Storedirected, mapAction } from './actions';
 import { useSelector, useDispatch } from 'react-redux';
 const InfoIconData = () => {
     var SiteData = useSelector(state => state.SiteData);
+    const alternateRoute = SiteData.map_alternate_routes ? true : false;
+
+    const optimizationpoints = SiteData.map_optimizewaypoints ? true : false;
+    const avoidferries = SiteData.map_avoidferries ? true : false;
+    const avoidhighways = SiteData.map_avoidhighways ? true : false;
+    const avoidtools = SiteData.map_avoidtolls ? true : false;
     const popupLocation = useSelector(state => state.InfoBox);
     var dispatch = useDispatch();
     var center = useSelector(state => state.InfoBoxCenter);
@@ -22,11 +28,11 @@ const InfoIconData = () => {
             destination: destination,
             // eslint-disable-next-line no-undef
             travelMode: google.maps.TravelMode.DRIVING,
-            optimizeWaypoints: false,
-            provideRouteAlternatives: false,
-            avoidFerries: false,
-            avoidHighways: false,
-            avoidTolls: false,
+            optimizeWaypoints: optimizationpoints,
+            avoidFerries: avoidferries,
+            avoidHighways: avoidhighways,
+            avoidTolls: avoidtools,
+            provideRouteAlternatives: alternateRoute,  
         });
         dispatch(mapAction(results));
         dispatch(Storedirected({ clicked: true, data: data }));
