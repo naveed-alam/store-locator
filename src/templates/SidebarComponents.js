@@ -1,17 +1,17 @@
-import { useState } from 'react'
-import Slider from "react-slick"
-import "slick-carousel/slick/slick.css"
-import "slick-carousel/slick/slick-theme.css"
-import { useSelector } from 'react-redux'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
-import LocationOnIcon from '@mui/icons-material/LocationOn';
-import PublicIcon from '@mui/icons-material/Public';
-import PhoneIcon from '@mui/icons-material/Phone';
-import MailIcon from '@mui/icons-material/Mail';
-import FaxIcon from '@mui/icons-material/Fax';
-import Chip from '@mui/material/Chip';
-import Stack from '@mui/material/Stack';
-import parse from 'html-react-parser';
+import { useState } from "react";
+import Slider from "react-slick";
+import "slick-carousel/slick/slick.css";
+import "slick-carousel/slick/slick-theme.css";
+import { useSelector } from "react-redux";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import LocationOnIcon from "@mui/icons-material/LocationOn";
+import PublicIcon from "@mui/icons-material/Public";
+import PhoneIcon from "@mui/icons-material/Phone";
+import MailIcon from "@mui/icons-material/Mail";
+import FaxIcon from "@mui/icons-material/Fax";
+import Chip from "@mui/material/Chip";
+import Stack from "@mui/material/Stack";
+import parse from "html-react-parser";
 import { ListSubheader, Avatar, ListItemAvatar, ListItemText, ListItem, List, Accordion, AccordionDetails, AccordionSummary, Typography } from '@mui/material'
 const StoreSlider = () => {
     var Storeclicked = useSelector(state => state.Storeclicked);
@@ -94,8 +94,8 @@ const TimingAccordion = () => {
         return time.join (''); // return adjusted time or original string
     }
     const days = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
-    const current = new Date();
-    const day = current.getDay();
+    // const current = new Date();
+    // const day = current.getDay();
     var storetiming;
     var timingdata;
     const weeklySchedules = days.map(( weekday, ind ) => {
@@ -112,7 +112,7 @@ const TimingAccordion = () => {
                 from = timeConvert(from);
                 to = timeConvert(to);
             }
-            return <li key={index} style={{marginLeft:'10px'}}>
+            return <li key={index}>
                     <span>{from} - {to}</span> 
                 </li>
             });
@@ -120,6 +120,7 @@ const TimingAccordion = () => {
                 {storetiming}
             </span>
         }
+        return '';
     });
     return (
         <div className="rslTimingAccordion">

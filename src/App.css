@@ -99,7 +99,7 @@ div.rslTimingAccordion div ul{
   padding:5px;
   width:350px;
   display:none;
-  position: absolute!important;
+  position: absolute;
   bottom:100%;
   right:-214px;
   background:#fff;
@@ -107,7 +107,10 @@ div.rslTimingAccordion div ul{
 }
 span.rslClosePopup{
   position:absolute;
-  right:0;
+  right:-2px;
+  top: 0;
+  background: #000;
+  color: #fff;
 }
 .rslBoxInfoPopup .MuiPaper-root h2{
   font-size: 14px;
@@ -137,11 +140,27 @@ div.rslGridStore ul, div.rslGridStore{
 .rslGridStore li, .rslGridStore .rslAllStoresAccordion{
   flex: 0 0 25%;
 }
+.MuiPagination-ul li{
+  flex: auto;
+}
 .rslStoresHeader{
   padding:5px!important;
 }
-.rslMarkerinfo li{
-  padding: 0;
+div.rslInfobox li{
+  padding-top: 0;
+  padding-bottom: 0;
+}
+div.rslInfobox li p{
+  font-size: 12px;
+}
+.rslInfobox .map_store_title{
+  font-size: 16px;
+}
+.rslInfobox .map_popup_address{
+  font-size: 13px;
+}
+.rslInfobox .map_store_title, .rslInfobox .map_popup_address{
+  margin-left:20px;
 }
 .storelocations ul {
   list-style: none;
@@ -175,9 +194,9 @@ a.rslStoreWebsiteBtn{
 .css-bdhsul-MuiTypography-root-MuiDialogTitle-root{
   padding: 16px 2px!important;
 }
-.rslMarkerpopup span.description p{
-  font-size:12px;
-  line-height:2;
+.map_location_thumbnail{
+  width:100%;
+  height:150px;
 }
 .MuiDialog-container .MuiPaper-root{
   padding:10px;

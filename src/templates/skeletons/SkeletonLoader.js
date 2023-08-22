@@ -1,7 +1,7 @@
 import { Skeleton } from '@mui/material/';
 import { useSelector } from 'react-redux';
-import SidebarSkeleton from './templates/SidebarSkeleton';
-import SkeletonHeader from './templates/SkeletonHeader';
+import SidebarSkeleton from './SidebarSkeleton';
+import SkeletonHeader from './SkeletonHeader';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';

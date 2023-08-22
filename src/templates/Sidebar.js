@@ -1,21 +1,22 @@
-import React, { useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
-import { StoreSlider, TimingAccordion, StoreMisc, RoutesList } from './storeSidebar';
-import { GoogleMap, DirectionsRenderer } from '@react-google-maps/api';
-import { Rating, List, ListItem, ListItemText, ListItemAvatar, Typography, Button, Pagination, Grid, Box } from '@mui/material/';
-import { Storedirected, googlemapcenteraction, InfoBoxAction, MapZoomAction, paginationAction } from './actions';
-import * as geolib from 'geolib';
-import Accordion from '@mui/material/Accordion';
-import AccordionDetails from '@mui/material/AccordionDetails';
-import AccordionSummary from '@mui/material/AccordionSummary';
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
+import React, { useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
+import { StoreSlider, TimingAccordion, StoreMisc, RoutesList } from "./SidebarComponents";
+import { Rating, List, ListItem, ListItemText, ListItemAvatar, Typography, Button, Pagination, Grid, Box } from "@mui/material/";
+import { Storedirected, googlemapcenteraction, InfoBoxAction, MapZoomAction, paginationAction, InfoBoxCenterAction, currentLocationAction } from "../redux/actions";
+import * as geolib from "geolib";
+import Accordion from "@mui/material/Accordion";
+import AccordionDetails from "@mui/material/AccordionDetails";
+import AccordionSummary from "@mui/material/AccordionSummary";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 const Sidebar = () => {
     const [expanded, setExpanded] = useState(false);
     const handleChange = (panel) => ( isExpanded ) => {
         setExpanded(isExpanded ? panel : false);
     };
-    var coorinatesData = useSelector(state => state.MapCenterPoint)
+    var coorinatesData = useSelector(state => state.MapCenterPoint);
+    var MapCurrentLocation = useSelector(state => state.MapCurrentLocation);
+
     var center = coorinatesData.coordinates;
     var SiteData = useSelector(state => state.SiteData);
     var dispatch = useDispatch();
@@ -48,7 +49,6 @@ const Sidebar = () => {
     const LocationsData = useSelector(state => state.StoreLocations);
     const Locations = LocationsData.data;
     var Storeclicked = useSelector(state => state.Storeclicked);
-    const titleColor = SiteData.sidebar_stores_title_color ? SiteData.sidebar_stores_title_color : '#000';
     if (Storeclicked.clicked) {
         const singleStoreClass = ('bottom-grid' === SiteData.sidebarposition) ? 'rslSingleStore' : '';
         return(
@@ -66,10 +66,6 @@ const Sidebar = () => {
         var longitude = 0;
         var storeCounter = 0;
         var thumbnail = false;
-        const directionBtnColor = SiteData.direction_btn_color ? SiteData.direction_btn_color : '#efefef';
-        const directionBtnTextColor = SiteData.direction_btn_text_color ? SiteData.direction_btn_text_color : '#000';
-        const websiteBtnColor = SiteData.website_btn_color ? SiteData.website_btn_color : '#ccc';
-        const websiteBtnTextColor = SiteData.website_btn_text_color ? SiteData.website_btn_text_color : '#000';
         const accordionClass = ('bottom-grid' === SiteData.sidebarposition) ? 'rslGridStore rslStoresAccordion' : 'rslStoresAccordion';
         const totalStoresLabel = SiteData.totalStoresLabel ? SiteData.totalStoresLabel : 'Total Stores';
         if ( SiteData.enableAccordion ) {
@@ -94,7 +90,7 @@ const Sidebar = () => {
                 return (
                 <div className="rslAllStoresAccordion" key={index}><Accordion expanded={expanded === `panel${storeCounter}`} onChange={handleChange(`panel${storeCounter}`)}>
                     <AccordionSummary expandIcon={<ExpandMoreIcon />} aria-controls="panel1bh-content" id="panel1bh-header">
-                        <Typography style={{color:titleColor, margin:'1px'}}>{location.title.rendered}</Typography>
+                        <Typography className="map_store_title">{location.title.rendered}</Typography>
                     </AccordionSummary>
                     <AccordionDetails>
                         <Box sx={{ flexGrow: 1 }}>
@@ -115,8 +111,8 @@ const Sidebar = () => {
                                 </Grid> : ''}
                                 <Grid item xs={12} md={12}>
                                     <span className="rslSidebarButtons">
-                                        <Button style={{background:directionBtnColor, color:directionBtnTextColor, marginRight:'10px'}} onClick={ () => {openInfoBox(location)}}>{SiteData.label_direction_btn ? SiteData.label_direction_btn : 'Direction'}</Button>
-                                        {location.metadata.website ? <a className="rslStoreWebsiteBtn" style={{background:websiteBtnColor, color:websiteBtnTextColor}} href={location.metadata.website}>{SiteData.label_website ? SiteData.label_website : 'Website'}</a> : ''}
+                                        <Button clasName="sidebar_direction_button" onClick={ () => {openInfoBox(location)}}>{SiteData.label_direction_btn ? SiteData.label_direction_btn : 'Direction'}</Button>
+                                        {location.metadata.website ? <a className="rslStoreWebsiteBtn" href={location.metadata.website}>{SiteData.label_website ? SiteData.label_website : 'Website'}</a> : ''}
                                     </span>
                                 </Grid>
                             </Grid>
@@ -126,13 +122,31 @@ const Sidebar = () => {
                 );
                 })}
                 {(!Storeclicked.clicked && !hidepagination) ? <Pagination count={ LocationsData.totalPages ? parseInt(LocationsData.totalPages) : 0 } hidePrevButton hideNextButton defaultPage={ 1 } variant="outlined" color="secondary" onClick={e => dispatch(paginationAction(e.target.textContent ? e.target.textContent : parseInt(paginationinc)))} /> : ''}
-                {!storeCounter ? <p>{SiteData.label_no_store ? SiteData.label_no_store : 'No store found'}</p> : ''}
+                {(Locations.length <= 0) ? <p>{SiteData.label_no_store ? SiteData.label_no_store : 'No store found'}</p> : ''}
           </div>
           );
         } else {
-        return <List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
+            async function currentLocation () {
+                // const google = window.google;
+                // const { Map } = await google.maps.importLibrary("maps");
+                // var map = new Map(document.getElementById("rsl_googlemap"));
+                if ( MapCurrentLocation.lat === 0 && MapCurrentLocation.lng === 0 ) {
+                    const onSuccess = ( location ) => {
+                        dispatch(currentLocationAction( { lat: location.coords.latitude, lng: location.coords.longitude } ));
+                        dispatch(googlemapcenteraction( { coordinates: { lat: location.coords.latitude, lng: location.coords.longitude } } ));
+                        // dispatch(InfoBoxCenterAction( { lat: location.coords.latitude, lng: location.coords.longitude } ));
+                    };
+                    const onError = ( error ) => {}
+                    navigator.geolocation.getCurrentPosition(onSuccess, onError);
+                } else {
+                    dispatch(googlemapcenteraction( { coordinates: { lat: MapCurrentLocation.lat, lng: MapCurrentLocation.lng } } ));
+                    // dispatch(InfoBoxCenterAction( { lat: MapCurrentLocation.lat, lng: MapCurrentLocation.lng } ));
+                }
+            }
+        return (<><List sx={{ width: '100%', maxWidth: 360, bgcolor: 'background.paper' }}>
             <ListItem>
-                {`${totalStoresLabel} ${Locations.length}`}
+                <p>{`${totalStoresLabel} ${LocationsData.allRecords}`}</p>
+                <Button className="show_current_location" onClick={currentLocation}>Show your location</Button>
             </ListItem>
             {Locations.map((location, index) => {
                 longitude = parseFloat(location.metadata.longitude);
@@ -143,12 +157,12 @@ const Sidebar = () => {
                     radius
                 );
                 if ( !isyes ) {
-                    return '';
+                    return;
                 }
-                storeCounter++;
+                // storeCounter++;
                 return (
-                    <ListItem key={index} alignItems="flex-start">
-                        <ListItemText style={{color:titleColor, margin:'1px'}} primary={ location.title.rendered }
+                    <ListItem key={index} alignItems="flex-start" xs="6">
+                        <ListItemText className="map_store_title" primary={ location.title.rendered }
                             secondary={
                             <React.Fragment>
                                 {!SiteData.hiderating ?
@@ -157,10 +171,8 @@ const Sidebar = () => {
                                 {!SiteData.hidesidebarphone ? <span className="rsl_store_phone" style={{display:'block'}}>{location.metadata.phone}</span> : ''}
                                 {!SiteData.hidesidebaraddress ? <span style={{display:'block'}}>{location.metadata.fulladdress}</span> : ''}
                                 {!SiteData.hidesidebaremail ? <span className="rsl_store_email" style={{display:'block'}}>{location.metadata.email}</span> : ''}
-                                <span className="rslSidebarButtons">
-                                    <Button style={{background:directionBtnColor, color:directionBtnTextColor, marginRight:'10px'}} onClick={ () => {openInfoBox(location)}}>{SiteData.label_direction_btn ? SiteData.label_direction_btn : 'Direction'}</Button>
-                                    {location.metadata.website ? <a className="singleStoreWebsiteBtn" style={{background:websiteBtnColor, color:websiteBtnTextColor, padding:'9px', borderRadius: '4px', textDecoration:'none', fontWeight:'500'}} href={location.metadata.website}>{SiteData.label_website ? SiteData.label_website : 'Website'}</a> : ''}
-                                </span>
+                                    <Button className="sidebar_direction_button" onClick={ () => {openInfoBox(location)}}>{SiteData.label_direction_btn ? SiteData.label_direction_btn : 'Direction'}</Button>
+                                    {location.metadata.website ? <a className="singleStoreWebsiteBtn css-1e6y48t-MuiButtonBase-root-MuiButton-root" href={location.metadata.website}>{SiteData.label_website ? SiteData.label_website : 'Website'}</a> : ''}
                             </React.Fragment>
                         } />
                         {(!SiteData.hidesidebarthumbnail && location.metadata.thumbnail) ? <ListItemAvatar>
@@ -169,29 +181,10 @@ const Sidebar = () => {
                     </ListItem>
                 );
             })}
-            {(!Storeclicked.clicked && !hidepagination) ? <Pagination count={ LocationsData.totalPages ? parseInt(LocationsData.totalPages) : 0 } hidePrevButton hideNextButton defaultPage={ 1 } variant="outlined" color="secondary" onClick={e => dispatch(paginationAction(e.target.textContent ? e.target.textContent : parseInt(paginationinc)))} /> : ''}
-            {!storeCounter ? <p>{SiteData.label_no_store ? SiteData.label_no_store : 'No store found'}</p> : ''}
+            {(Locations.length <= 0) ? <p>{SiteData.label_no_store ? SiteData.label_no_store : 'No store found'}</p> : ''}
             </List>
-            }
+            {(!Storeclicked.clicked && !hidepagination) ? <Pagination count={ LocationsData.totalPages ? parseInt(LocationsData.totalPages) : 0 } hidePrevButton hideNextButton defaultPage={ 1 } variant="outlined" color="secondary" onClick={e => dispatch(paginationAction(e.target.textContent ? e.target.textContent : parseInt(paginationinc)))} /> : ''}</>
+            )}
         }
     }
-    const RMap = () => {
-        var SiteData = useSelector(state => state.SiteData);
-        var styles = SiteData.map_style ? JSON.parse(SiteData.map_style) : '';
-        var coorinatesData = useSelector(state => state.MapCenterPoint);
-        var map_type = SiteData.map_type ? SiteData.map_type : 'roadmap';
-        var center = coorinatesData.coordinates;
-        var directionData = useSelector(state => state.MapDirectionData);
-        var streetviewcontrol = SiteData.streetviewcontrol ? true : false;
-        var maptypecontrol = SiteData.maptypecontrol ? true : false;
-        var zoomcontrol = SiteData.zoomcontrol ? true : false;
-        var fullscreencontrol = SiteData.fullscreencontrol ? true : false;
-        return(
-            <div className="rsl_googlemap">
-                <GoogleMap center={center} setZoom={20} zoom={SiteData.zoomqty ? parseInt(SiteData.zoomqty) : 10} mapContainerStyle={{ width: '100%', height: '100%' }}
-                options={{ zoomControl: zoomcontrol, streetViewControl: streetviewcontrol, mapTypeControl: maptypecontrol, fullscreenControl: fullscreencontrol, styles: styles, mapTypeId: map_type }}>
-                {directionData &&(<DirectionsRenderer directions={directionData} />)}</GoogleMap>
-            </div>
-        )
-    }
-export { Sidebar, RMap }
+export { Sidebar }

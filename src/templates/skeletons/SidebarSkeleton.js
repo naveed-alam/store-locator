@@ -1,6 +1,6 @@
 import { Skeleton } from '@mui/material/';
 import { useSelector } from 'react-redux';
-import {  Grid, Box } from '@mui/material';
+import {  Grid } from '@mui/material';
 const SidebarSkeleton = () => {
     var SiteData = useSelector(state => state.SiteData);
     const skNoItems = SiteData.storesperload ? SiteData.storesperload : 10;
@@ -55,4 +55,4 @@ const SidebarSkeleton = () => {
         </Grid> : ''
     )
 }
-export default SidebarSkeleton
+export default SidebarSkeleton;

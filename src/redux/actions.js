@@ -64,3 +64,9 @@ export var radiusAction = ( data ) => {
         payload: data
     }
 }
+export var currentLocationAction = ( data ) => {
+    return {
+        type: 'currentlocation',
+        payload: data
+    }
+}

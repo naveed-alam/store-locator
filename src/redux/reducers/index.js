@@ -1,11 +1,6 @@
-import {combineReducers} from 'redux'
-import paginationOffset from './paginationOffset'
-import Storeclicked from './Storeclicked'
-import MapCenterPoint, { InfoBoxCenter } from './MapCenterPoint'
-import StoreLocations from './StoreLocations'
-import CategoryChoosed from './CategoryChoosed'
-import MapDirectionData, { InfoBox, MapZoomValue, MadRadius } from './MapDirectionData'
-import SiteData from './SiteData'
+import {combineReducers} from 'redux';
+import { paginationOffset, Storeclicked, MapCenterPoint, InfoBoxCenter,
+     StoreLocations, CategoryChoosed, InfoBox, MapZoomValue, MadRadius, MapDirectionData, SiteData, MapCurrentLocation } from './AllReducers';
 var reducers = combineReducers({
     paginationOffset : paginationOffset,
     Storeclicked : Storeclicked,
@@ -18,5 +13,6 @@ var reducers = combineReducers({
     MapZoomValue: MapZoomValue,
     InfoBoxCenter: InfoBoxCenter,
     MadRadius: MadRadius,
+    MapCurrentLocation:MapCurrentLocation
 });
 export default reducers;
