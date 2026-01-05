@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import axios from "axios";
 import { locationsAction } from './redux/actions';
 import { useDispatch, useSelector } from 'react-redux';
-const baseUrl = `https://react-store-locator.wpmajesty.com/wp-json/wp/v2`;
+const baseUrl = `https://yourdomain.com/wp-json/wp/v2`;
 const StoreLocations = () => {
     var SiteData = useSelector(state => state.SiteData);
     const countStores = SiteData.countStores;

@@ -16,8 +16,8 @@ import { useSelector, useDispatch } from 'react-redux';
 import { geocodeByAddress } from 'react-places-autocomplete';
 import GPlaceAutocomplete from 'react-google-autocomplete';
 import { locationsAction, categoryAction, paginationAction, googlemapcenteraction, radiusAction } from '../redux/actions';
-const catBaseUrl = `https://react-store-locator.wpmajesty.com/wp-json`;
-const baseUrl = `https://react-store-locator.wpmajesty.com/wp-json/wp/v2`;
+const catBaseUrl = `https://yourdomain.com/wp-json`;
+const baseUrl = `https://yourdomain.com/wp-json/wp/v2`;
 export const CountryStateCity = () => {
     var dispatch = useDispatch();
     const SiteData = useSelector(state => state.SiteData);

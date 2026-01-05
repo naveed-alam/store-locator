@@ -8,9 +8,9 @@ const InitData = () => {
     var url;
     const mapId = document.getElementById('rslStoreLocator').getAttribute('data-map_id');
     if ( mapId ) {
-        url = `https://react-store-locator.wpmajesty.com/wp-json/rsl-maps/single-map?id=${mapId}`;
+        url = `https://yourdomain.com/wp-json/rsl-maps/single-map?id=${mapId}`;
     } else {
-        url = `https://react-store-locator.wpmajesty.com/wp-json/map-stores/map-settings`;
+        url = `https://yourdomain.com/wp-json/map-stores/map-settings`;
     }
     useEffect(() => {
         axios.get(url)
