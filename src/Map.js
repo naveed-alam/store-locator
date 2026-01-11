@@ -1,5 +1,4 @@
 import React, { useState, useRef } from 'react';
-// import StoreLocations from './locations';
 import { useSelector, useDispatch } from 'react-redux';
 import useSupercluster from "use-supercluster";
 import GoogleMapReact from "google-map-react";
@@ -24,7 +23,6 @@ var Map = ( props ) => {
             document.getElementById(id).style.display = "block";
         }
     };
-    // StoreLocations();
     const LocationsData = useSelector(state => state.StoreLocations);
     const mapRef = useRef();
     const [bounds, setBounds] = useState(null);

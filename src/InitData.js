@@ -2,7 +2,6 @@ import {  useEffect } from "react";
 import { useDispatch } from "react-redux";
 import axios from "axios";
 import { SiteDataAction } from "./redux/actions";
-// import StoreLocations from "./locations";
 const InitData = () => {
     var dispatch = useDispatch();
     var url;
@@ -17,7 +16,6 @@ const InitData = () => {
         .then(resp => {
             if ( resp.status === 200 ) {
                 dispatch(SiteDataAction(resp.data));
-                // StoreLocations();
             }
         }).catch( ( error ) => {} );
     }, [url, dispatch]);

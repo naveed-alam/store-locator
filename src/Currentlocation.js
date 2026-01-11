@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { googlemapcenteraction, InfoBoxCenterAction, currentLocationAction } from "./redux/actions";
-// import { ConstructionOutlined } from "@mui/icons-material";
 const useGeoLocation = () => {
     var center = useSelector(state => state.MapCenterPoint);
     var MapCurrentLocation = useSelector(state => state.MapCurrentLocation);
@@ -11,15 +10,11 @@ const useGeoLocation = () => {
         coordinates: { lat: "", lng: "" },
     });
     const onSuccess = ( location ) => {
-        // if ( !center.init ) {
-        //     return;
-        // }
         if ( MapCurrentLocation.lat === 0 || MapCurrentLocation.lng === 0 ) {
             dispatch(currentLocationAction({ lat: location.coords.latitude, lng: location.coords.longitude }));
         }
         setLocation( { loaded: true, coordinates: { lat: location.coords.latitude, lng: location.coords.longitude } } );
         dispatch(googlemapcenteraction( { init: false, coordinates: { lat: location.coords.latitude, lng: location.coords.longitude } } ));
-        // dispatch(InfoBoxCenterAction( { lat: location.coords.latitude, lng: location.coords.longitude } ));
     };
     const onError = ( error ) => {
         if ( error.code === 1 ) {

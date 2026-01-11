@@ -202,8 +202,8 @@ export const MapRadius = () => {
     const radius = useSelector(state => state.MadRadius);
     var dispatch = useDispatch();
     const handleSliderChange = ( e ) => {
-        var value = e.target.value * 70;// x 70 means to stabilize slider
-        dispatch(radiusAction(value * 1000));// x1000 means convert to meter
+        var value = e.target.value * 70;
+        dispatch(radiusAction(value * 1000));
     };
     const valueLabelFormat = () => {
         var radius_label = SiteData.label_radius ? SiteData.label_radius : 'Radius';
