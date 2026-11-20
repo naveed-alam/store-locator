@@ -6,7 +6,6 @@ var App = () => {
   InitData();
   const [ libraries ] = useState(['places']);
   useJsApiLoader({ googleMapsApiKey: 'AIzaSyDYCSSv9O2XmFIWrsBRFDvcNLRephrpcmE', libraries: libraries });
-
   return  <TemplateLayout />
 }
 export default App;
